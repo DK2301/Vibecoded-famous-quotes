@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "text": "The only way to do great work is to love what you do.",
+    "author": "Steve Jobs",
+    "category": "Inspiration"
+  },
+  {
+    "id": 2,
+    "text": "The future belongs to those who believe in the beauty of their dreams.",
+    "author": "Eleanor Roosevelt",
+    "category": "Inspiration"
+  },
+  {
+    "id": 3,
+    "text": "Go confidently in the direction of your dreams. Live the life you have imagined.",
+    "author": "Henry David Thoreau",
+    "category": "Inspiration"
+  },
+  {
+    "id": 4,
+    "text": "Believe you can and you're halfway there.",
+    "author": "Theodore Roosevelt",
+    "category": "Inspiration"
+  },
+  {
+    "id": 5,
+    "text": "Act as if what you do makes a difference. It does.",
+    "author": "William James",
+    "category": "Inspiration"
+  },
+  {
+    "id": 6,
+    "text": "Everything you've ever wanted is on the other side of fear.",
+    "author": "George Addair",
+    "category": "Inspiration"
+  },
+  {
+    "id": 7,
+    "text": "Start where you are. Use what you have. Do what you can.",
+    "author": "Arthur Ashe",
+    "category": "Inspiration"
+  },
+  {
+    "id": 8,
+    "text": "The best time to plant a tree was 20 years ago. The second best time is now.",
+    "author": "Chinese Proverb",
+    "category": "Inspiration"
+  },
+  {
+    "id": 9,
+    "text": "Try to be a rainbow in someone's cloud.",
+    "author": "Maya Angelou",
+    "category": "Inspiration"
+  },
+  {
+    "id": 10,
+    "text": "Keep your face always toward the sunshine—and shadows will fall behind you.",
+    "author": "Walt Whitman",
+    "category": "Inspiration"
+  },
+  {
+    "id": 11,
+    "text": "I think, therefore I am.",
+    "author": "René Descartes",
+    "category": "Philosophy"
+  },
+  {
+    "id": 12,
+    "text": "The unexamined life is not worth living.",
+    "author": "Socrates",
+    "category": "Philosophy"
+  },
+  {
+    "id": 13,
+    "text": "He who has a why to live can bear almost any how.",
+    "author": "Friedrich Nietzsche",
+    "category": "Philosophy"
+  },
+  {
+    "id": 14,
+    "text": "Happiness depends upon ourselves.",
+    "author": "Aristotle",
+    "category": "Philosophy"
+  },
+  {
+    "id": 15,
+    "text": "We suffer more often in imagination than in reality.",
+    "author": "Seneca",
+    "category": "Philosophy"
+  },
+  {
+    "id": 16,
+    "text": "Waste no more time arguing about what a good man should be. Be one.",
+    "author": "Marcus Aurelius",
+    "category": "Philosophy"
+  },
+  {
+    "id": 17,
+    "text": "Life must be understood backward. But it must be lived forward.",
+    "author": "Søren Kierkegaard",
+    "category": "Philosophy"
+  },
+  {
+    "id": 18,
+    "text": "Man is condemned to be free.",
+    "author": "Jean-Paul Sartre",
+    "category": "Philosophy"
+  },
+  {
+    "id": 19,
+    "text": "Whereof one cannot speak, thereof one must be silent.",
+    "author": "Ludwig Wittgenstein",
+    "category": "Philosophy"
+  },
+  {
+    "id": 20,
+    "text": "Happiness is not an ideal of reason, but of imagination.",
+    "author": "Immanuel Kant",
+    "category": "Philosophy"
+  },
+  {
+    "id": 21,
+    "text": "Imagination is more important than knowledge.",
+    "author": "Albert Einstein",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 22,
+    "text": "If I have seen further, it is by standing on the shoulders of giants.",
+    "author": "Isaac Newton",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 23,
+    "text": "Somewhere, something incredible is waiting to be known.",
+    "author": "Carl Sagan",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 24,
+    "text": "The good thing about science is that it's true whether or not you believe in it.",
+    "author": "Neil deGrasse Tyson",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 25,
+    "text": "Nothing in life is to be feared, it is only to be understood.",
+    "author": "Marie Curie",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 26,
+    "text": "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+    "author": "Alan Turing",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 27,
+    "text": "The most dangerous phrase in the language is, 'We've always done it this way.'",
+    "author": "Grace Hopper",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 28,
+    "text": "Any sufficiently advanced technology is indistinguishable from magic.",
+    "author": "Arthur C. Clarke",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 29,
+    "text": "Simplicity is prerequisite for reliability.",
+    "author": "Edsger W. Dijkstra",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 30,
+    "text": "Science is a way of thinking much more than it is a body of knowledge.",
+    "author": "Carl Sagan",
+    "category": "Science & Technology"
+  },
+  {
+    "id": 31,
+    "text": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+    "author": "Jane Austen",
+    "category": "Literature"
+  },
+  {
+    "id": 32,
+    "text": "All the world's a stage, and all the men and women merely players.",
+    "author": "William Shakespeare",
+    "category": "Literature"
+  },
+  {
+    "id": 33,
+    "text": "Not all those who wander are lost.",
+    "author": "J.R.R. Tolkien",
+    "category": "Literature"
+  },
+  {
+    "id": 34,
+    "text": "It was the best of times, it was the worst of times.",
+    "author": "Charles Dickens",
+    "category": "Literature"
+  },
+  {
+    "id": 35,
+    "text": "So we beat on, boats against the current, borne back ceaselessly into the past.",
+    "author": "F. Scott Fitzgerald",
+    "category": "Literature"
+  },
+  {
+    "id": 36,
+    "text": "Beware; for I am fearless, and therefore powerful.",
+    "author": "Mary Shelley",
+    "category": "Literature"
+  },
+  {
+    "id": 37,
+    "text": "There is no greater agony than bearing an untold story inside you.",
+    "author": "Maya Angelou",
+    "category": "Literature"
+  },
+  {
+    "id": 38,
+    "text": "Who controls the past controls the future: who controls the present controls the past.",
+    "author": "George Orwell",
+    "category": "Literature"
+  },
+  {
+    "id": 39,
+    "text": "You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.",
+    "author": "Dr. Seuss",
+    "category": "Literature"
+  },
+  {
+    "id": 40,
+    "text": "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+    "author": "Ralph Waldo Emerson",
+    "category": "Literature"
+  },
+  {
+    "id": 41,
+    "text": "The only true wisdom is in knowing you know nothing.",
+    "author": "Socrates",
+    "category": "Wisdom"
+  },
+  {
+    "id": 42,
+    "text": "It does not matter how slowly you go as long as you do not stop.",
+    "author": "Confucius",
+    "category": "Wisdom"
+  },
+  {
+    "id": 43,
+    "text": "A journey of a thousand miles begins with a single step.",
+    "author": "Laozi",
+    "category": "Wisdom"
+  },
+  {
+    "id": 44,
+    "text": "Turn your wounds into wisdom.",
+    "author": "Oprah Winfrey",
+    "category": "Wisdom"
+  },
+  {
+    "id": 45,
+    "text": "Knowing others is intelligence; knowing yourself is true wisdom.",
+    "author": "Laozi",
+    "category": "Wisdom"
+  },
+  {
+    "id": 46,
+    "text": "The fool doth think he is wise, but the wise man knows himself to be a fool.",
+    "author": "William Shakespeare",
+    "category": "Wisdom"
+  },
+  {
+    "id": 47,
+    "text": "Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.",
+    "author": "Rumi",
+    "category": "Wisdom"
+  },
+  {
+    "id": 48,
+    "text": "Patience is bitter, but its fruit is sweet.",
+    "author": "Jean-Jacques Rousseau",
+    "category": "Wisdom"
+  },
+  {
+    "id": 49,
+    "text": "An investment in knowledge pays the best interest.",
+    "author": "Benjamin Franklin",
+    "category": "Wisdom"
+  },
+  {
+    "id": 50,
+    "text": "Luck is what happens when preparation meets opportunity.",
+    "author": "Seneca",
+    "category": "Wisdom"
+  },
+  {
+    "id": 51,
+    "text": "A leader is one who knows the way, goes the way, and shows the way.",
+    "author": "John C. Maxwell",
+    "category": "Leadership"
+  },
+  {
+    "id": 52,
+    "text": "Innovation distinguishes between a leader and a follower.",
+    "author": "Steve Jobs",
+    "category": "Leadership"
+  },
+  {
+    "id": 53,
+    "text": "The function of leadership is to produce more leaders, not more followers.",
+    "author": "Ralph Nader",
+    "category": "Leadership"
+  },
+  {
+    "id": 54,
+    "text": "Management is doing things right; leadership is doing the right things.",
+    "author": "Peter Drucker",
+    "category": "Leadership"
+  },
+  {
+    "id": 55,
+    "text": "Before you are a leader, success is all about growing yourself. When you become a leader, success is all about growing others.",
+    "author": "Jack Welch",
+    "category": "Leadership"
+  },
+  {
+    "id": 56,
+    "text": "A genuine leader is not a searcher for consensus but a molder of consensus.",
+    "author": "Martin Luther King Jr.",
+    "category": "Leadership"
+  },
+  {
+    "id": 57,
+    "text": "Example is not the main thing in influencing others. It is the only thing.",
+    "author": "Albert Schweitzer",
+    "category": "Leadership"
+  },
+  {
+    "id": 58,
+    "text": "Leadership is the capacity to translate vision into reality.",
+    "author": "Warren Bennis",
+    "category": "Leadership"
+  },
+  {
+    "id": 59,
+    "text": "Do not follow where the path may lead. Go instead where there is no path and leave a trail.",
+    "author": "Muriel Strode",
+    "category": "Leadership"
+  },
+  {
+    "id": 60,
+    "text": "The greatest leader is not necessarily the one who does the greatest things. He is the one that gets the people to do the greatest things.",
+    "author": "Ronald Reagan",
+    "category": "Leadership"
+  },
+  {
+    "id": 61,
+    "text": "It always seems impossible until it's done.",
+    "author": "Nelson Mandela",
+    "category": "Perseverance"
+  },
+  {
+    "id": 62,
+    "text": "Fall seven times, stand up eight.",
+    "author": "Japanese Proverb",
+    "category": "Perseverance"
+  },
+  {
+    "id": 63,
+    "text": "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+    "author": "Winston Churchill",
+    "category": "Perseverance"
+  },
+  {
+    "id": 64,
+    "text": "I have not failed. I've just found 10,000 ways that won't work.",
+    "author": "Thomas Edison",
+    "category": "Perseverance"
+  },
+  {
+    "id": 65,
+    "text": "Our greatest glory is not in never falling, but in rising every time we fall.",
+    "author": "Confucius",
+    "category": "Perseverance"
+  },
+  {
+    "id": 66,
+    "text": "Perseverance is not a long race; it is many short races one after the other.",
+    "author": "Walter Elliot",
+    "category": "Perseverance"
+  },
+  {
+    "id": 67,
+    "text": "Tough times never last, but tough people do.",
+    "author": "Robert H. Schuller",
+    "category": "Perseverance"
+  },
+  {
+    "id": 68,
+    "text": "Strength does not come from physical capacity. It comes from an indomitable will.",
+    "author": "Mahatma Gandhi",
+    "category": "Perseverance"
+  },
+  {
+    "id": 69,
+    "text": "Many of life's failures are people who did not realize how close they were to success when they gave up.",
+    "author": "Thomas Edison",
+    "category": "Perseverance"
+  },
+  {
+    "id": 70,
+    "text": "When you reach the end of your rope, tie a knot in it and hang on.",
+    "author": "Franklin D. Roosevelt",
+    "category": "Perseverance"
+  },
+  {
+    "id": 71,
+    "text": "Every child is an artist. The problem is how to remain an artist once we grow up.",
+    "author": "Pablo Picasso",
+    "category": "Creativity"
+  },
+  {
+    "id": 72,
+    "text": "You can't use up creativity. The more you use, the more you have.",
+    "author": "Maya Angelou",
+    "category": "Creativity"
+  },
+  {
+    "id": 73,
+    "text": "Creativity takes courage.",
+    "author": "Henri Matisse",
+    "category": "Creativity"
+  },
+  {
+    "id": 74,
+    "text": "To practice any art, no matter how well or badly, is a way to make your soul grow. So do it.",
+    "author": "Kurt Vonnegut",
+    "category": "Creativity"
+  },
+  {
+    "id": 75,
+    "text": "Inspiration exists, but it has to find you working.",
+    "author": "Pablo Picasso",
+    "category": "Creativity"
+  },
+  {
+    "id": 76,
+    "text": "Have no fear of perfection—you'll never reach it.",
+    "author": "Salvador Dalí",
+    "category": "Creativity"
+  },
+  {
+    "id": 77,
+    "text": "Originality is nothing but judicious imitation.",
+    "author": "Voltaire",
+    "category": "Creativity"
+  },
+  {
+    "id": 78,
+    "text": "Art enables us to find ourselves and lose ourselves at the same time.",
+    "author": "Thomas Merton",
+    "category": "Creativity"
+  },
+  {
+    "id": 79,
+    "text": "Design is not just what it looks like and feels like. Design is how it works.",
+    "author": "Steve Jobs",
+    "category": "Creativity"
+  },
+  {
+    "id": 80,
+    "text": "An idea that is not dangerous is unworthy of being called an idea at all.",
+    "author": "Oscar Wilde",
+    "category": "Creativity"
+  },
+  {
+    "id": 81,
+    "text": "I can resist everything except temptation.",
+    "author": "Oscar Wilde",
+    "category": "Humor"
+  },
+  {
+    "id": 82,
+    "text": "The secret of staying young is to live honestly, eat slowly, and lie about your age.",
+    "author": "Lucille Ball",
+    "category": "Humor"
+  },
+  {
+    "id": 83,
+    "text": "Before you criticize someone, you should walk a mile in their shoes. That way when you criticize them, you are a mile away from them and you have their shoes.",
+    "author": "Jack Handey",
+    "category": "Humor"
+  },
+  {
+    "id": 84,
+    "text": "I am so clever that sometimes I don't understand a single word of what I am saying.",
+    "author": "Oscar Wilde",
+    "category": "Humor"
+  },
+  {
+    "id": 85,
+    "text": "Never put off till tomorrow what may be done day after tomorrow just as well.",
+    "author": "Mark Twain",
+    "category": "Humor"
+  },
+  {
+    "id": 86,
+    "text": "A day without sunshine is like, you know, night.",
+    "author": "Steve Martin",
+    "category": "Humor"
+  },
+  {
+    "id": 87,
+    "text": "I love deadlines. I love the whooshing noise they make as they go by.",
+    "author": "Douglas Adams",
+    "category": "Humor"
+  },
+  {
+    "id": 88,
+    "text": "If you think you are too small to make a difference, try sleeping with a mosquito.",
+    "author": "Dalai Lama",
+    "category": "Humor"
+  },
+  {
+    "id": 89,
+    "text": "Common sense is the collection of prejudices acquired by age eighteen.",
+    "author": "Albert Einstein",
+    "category": "Humor"
+  },
+  {
+    "id": 90,
+    "text": "Always borrow money from a pessimist. He won't expect it back.",
+    "author": "Oscar Wilde",
+    "category": "Humor"
+  },
+  {
+    "id": 91,
+    "text": "I learned that courage was not the absence of fear, but the triumph over it.",
+    "author": "Nelson Mandela",
+    "category": "Courage"
+  },
+  {
+    "id": 92,
+    "text": "You gain strength, courage, and confidence by every experience in which you really stop to look fear in the face.",
+    "author": "Eleanor Roosevelt",
+    "category": "Courage"
+  },
+  {
+    "id": 93,
+    "text": "Life shrinks or expands in proportion to one's courage.",
+    "author": "Anaïs Nin",
+    "category": "Courage"
+  },
+  {
+    "id": 94,
+    "text": "In a gentle way, you can shake the world.",
+    "author": "Mahatma Gandhi",
+    "category": "Courage"
+  },
+  {
+    "id": 95,
+    "text": "It takes a great deal of bravery to stand up to our enemies, but just as much to stand up to our friends.",
+    "author": "J.K. Rowling",
+    "category": "Courage"
+  },
+  {
+    "id": 96,
+    "text": "He who is not courageous enough to take risks will accomplish nothing in life.",
+    "author": "Muhammad Ali",
+    "category": "Courage"
+  },
+  {
+    "id": 97,
+    "text": "Fortune favors the bold.",
+    "author": "Virgil",
+    "category": "Courage"
+  },
+  {
+    "id": 98,
+    "text": "Have the courage to follow your heart and intuition. They somehow already know what you truly want to become.",
+    "author": "Steve Jobs",
+    "category": "Courage"
+  },
+  {
+    "id": 99,
+    "text": "Speak your mind, even if your voice shakes.",
+    "author": "Maggie Kuhn",
+    "category": "Courage"
+  },
+  {
+    "id": 100,
+    "text": "We must build dikes of courage to hold back the flood of fear.",
+    "author": "Martin Luther King Jr.",
+    "category": "Courage"
+  }
+]

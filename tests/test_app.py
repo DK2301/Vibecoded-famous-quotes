@@ -40,6 +40,23 @@ def test_home_page_renders(client):
     assert 'id="quote-text"' in html
     assert 'id="author-input"' in html
     assert 'id="category-select"' in html
+    assert 'id="theme-toggle"' in html
+    assert 'id="export-csv-btn"' in html
+    assert 'id="prev-btn"' in html
+    assert 'id="copy-btn"' in html
+
+
+def test_home_page_respects_url_query_params(client):
+    resp = client.get("/?author=einstein&category=Humor&quote=89")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'data-quote-id="89"' in html
+    assert "Albert Einstein" in html
+
+    empty_resp = client.get("/?author=NoSuchAuthorXYZ")
+    assert empty_resp.status_code == 200
+    empty_html = empty_resp.get_data(as_text=True)
+    assert 'data-quote-id=""' in empty_html
 
 
 def test_random_quote_endpoint(client):

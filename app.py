@@ -19,8 +19,8 @@ BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_QUOTES_PATH = BASE_DIR / "data" / "quotes.json"
 
 
-def _parse_exclude_id(raw_value: str | None) -> int | None:
-    """Parse an optional exclude_id query parameter safely."""
+def _parse_int(raw_value: str | None) -> int | None:
+    """Parse an optional integer query parameter safely."""
     if not raw_value:
         return None
     try:
@@ -39,7 +39,19 @@ def create_app(quotes_path: str | Path | None = None) -> Flask:
     @app.get("/")
     def index():
         """Serve the main single-page quote explorer."""
-        initial_quote, _ = get_random_quote(quotes)
+        author = request.args.get("author")
+        category = request.args.get("category")
+        quote_id = _parse_int(request.args.get("quote"))
+
+        matches = filter_quotes(quotes, author=author, category=category)
+        initial_quote = (
+            next((q for q in matches if q["id"] == quote_id), None)
+            if quote_id is not None
+            else None
+        )
+        if initial_quote is None:
+            initial_quote, _ = get_random_quote(quotes, author=author, category=category)
+
         categories = get_categories(quotes)
         authors = get_authors(quotes)
         return render_template(
@@ -55,7 +67,7 @@ def create_app(quotes_path: str | Path | None = None) -> Flask:
         """Return a random quote matching optional author and category filters."""
         author = request.args.get("author")
         category = request.args.get("category")
-        exclude_id = _parse_exclude_id(request.args.get("exclude_id"))
+        exclude_id = _parse_int(request.args.get("exclude_id"))
 
         quote, matching_count = get_random_quote(
             quotes,

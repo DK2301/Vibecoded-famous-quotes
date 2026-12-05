@@ -6,10 +6,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const quoteNumberEl = document.getElementById("quote-number");
   const randomScopeNoteEl = document.getElementById("random-scope-note");
 
+  const prevBtn = document.getElementById("prev-btn");
   const randomBtn = document.getElementById("random-btn");
   const copyBtn = document.getElementById("copy-btn");
   const resetBtn = document.getElementById("reset-btn");
   const emptyResetBtn = document.getElementById("empty-reset-btn");
+  const exportCsvBtn = document.getElementById("export-csv-btn");
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeToggleLabel = document.getElementById("theme-toggle-label");
 
   const authorInput = document.getElementById("author-input");
   const categorySelect = document.getElementById("category-select");
@@ -18,12 +22,96 @@ document.addEventListener("DOMContentLoaded", () => {
   const quotesGridEl = document.getElementById("quotes-grid");
   const emptyStateEl = document.getElementById("empty-state");
 
+  const THEME_STORAGE_KEY = "quote-app-theme";
+  const MAX_HISTORY = 50;
+  const initialId = Number(featuredCard.dataset.quoteId) || null;
+
   const state = {
-    currentQuoteId: Number(featuredCard.dataset.quoteId) || null,
+    currentQuoteId: initialId,
+    currentQuote: initialId
+      ? {
+          id: initialId,
+          text: quoteTextEl.textContent.trim(),
+          author: quoteAuthorEl.textContent.trim(),
+          category: quoteCategoryEl.textContent.trim(),
+        }
+      : null,
+    history: [],
     author: "",
     category: "all",
+    visibleQuotes: [],
     debounceTimer: null,
   };
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    themeToggle.checked = isDark;
+    themeToggle.setAttribute("aria-checked", String(isDark));
+    themeToggleLabel.textContent = isDark ? "Dark mode" : "Light mode";
+  }
+
+  function initTheme() {
+    let initialTheme = "light";
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "dark" || saved === "light") {
+        initialTheme = saved;
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing modes.
+    }
+    applyTheme(initialTheme);
+  }
+
+  async function copyQuoteToClipboard(text, author, buttonEl, defaultLabel) {
+    if (!text) {
+      return;
+    }
+    const formatted = `"${text}" — ${author}`;
+    try {
+      await navigator.clipboard.writeText(formatted);
+      buttonEl.textContent = "Copied!";
+    } catch {
+      buttonEl.textContent = "Copy Failed";
+    }
+    window.setTimeout(() => {
+      buttonEl.textContent = defaultLabel;
+    }, 1600);
+  }
+
+  function escapeCsvCell(value) {
+    const str = String(value ?? "");
+    if (/[",\r\n]/.test(str)) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  }
+
+  function exportQuotesToCsv(quotes) {
+    if (!quotes.length) {
+      return;
+    }
+    const header = ["id", "text", "author", "category"];
+    const rows = quotes.map((q) =>
+      [q.id, q.text, q.author, q.category].map(escapeCsvCell).join(",")
+    );
+    const csvContent = "\uFEFF" + [header.join(","), ...rows].join("\r\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = hasActiveFilters() ? "quotes-filtered.csv" : "quotes.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
 
   function buildFilterParams({ excludeId = null } = {}) {
     const params = new URLSearchParams();
@@ -43,9 +131,65 @@ document.addEventListener("DOMContentLoaded", () => {
     return Boolean(state.author.trim()) || state.category !== "all";
   }
 
-  function renderFeaturedQuote(quote, matchingCount) {
+  function resolveValidCategory(rawCategory) {
+    if (!rawCategory) {
+      return "all";
+    }
+    const target = rawCategory.trim().toLowerCase();
+    for (const option of categorySelect.options) {
+      if (option.value.toLowerCase() === target) {
+        return option.value;
+      }
+    }
+    return "all";
+  }
+
+  function initFiltersFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const urlAuthor = params.get("author") || "";
+    const urlCategory = resolveValidCategory(params.get("category"));
+    state.author = urlAuthor;
+    state.category = urlCategory;
+    authorInput.value = urlAuthor;
+  }
+
+  function syncUrlWithState() {
+    const params = buildFilterParams();
+    if (state.currentQuoteId !== null) {
+      params.set("quote", String(state.currentQuoteId));
+    }
+    const query = params.toString();
+    const nextUrl = query
+      ? `${window.location.pathname}?${query}`
+      : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }
+
+  function pushHistory(quote) {
     if (!quote) {
+      return;
+    }
+    const last = state.history[state.history.length - 1];
+    if (last && last.id === quote.id) {
+      return;
+    }
+    state.history.push(quote);
+    if (state.history.length > MAX_HISTORY) {
+      state.history.shift();
+    }
+  }
+
+  function syncHistoryButton() {
+    prevBtn.disabled = state.history.length === 0;
+  }
+
+  function renderFeaturedQuote(quote, matchingCount, { recordHistory = true } = {}) {
+    if (!quote) {
+      if (recordHistory && state.currentQuote) {
+        pushHistory(state.currentQuote);
+      }
       state.currentQuoteId = null;
+      state.currentQuote = null;
       featuredCard.dataset.quoteId = "";
       quoteCategoryEl.textContent = "No Match";
       quoteNumberEl.textContent = "";
@@ -54,16 +198,23 @@ document.addEventListener("DOMContentLoaded", () => {
       randomBtn.disabled = true;
       copyBtn.disabled = true;
       randomScopeNoteEl.textContent = "0 matching quotes";
+      syncHistoryButton();
+      syncUrlWithState();
       return;
     }
 
+    if (recordHistory && state.currentQuote && state.currentQuote.id !== quote.id) {
+      pushHistory(state.currentQuote);
+    }
+
     state.currentQuoteId = quote.id;
+    state.currentQuote = quote;
     featuredCard.dataset.quoteId = String(quote.id);
     quoteCategoryEl.textContent = quote.category;
     quoteNumberEl.textContent = `#${quote.id}`;
     quoteTextEl.textContent = quote.text;
     quoteAuthorEl.textContent = quote.author;
-    randomBtn.disabled = false;
+    randomBtn.disabled = matchingCount === 0;
     copyBtn.disabled = false;
 
     if (hasActiveFilters()) {
@@ -72,7 +223,17 @@ document.addEventListener("DOMContentLoaded", () => {
       randomScopeNoteEl.textContent = `From all ${matchingCount} quotes`;
     }
 
+    syncHistoryButton();
     highlightFeaturedCardInGrid();
+    syncUrlWithState();
+  }
+
+  function showPreviousQuote() {
+    if (!state.history.length) {
+      return;
+    }
+    const previous = state.history.pop();
+    renderFeaturedQuote(previous, state.visibleQuotes.length, { recordHistory: false });
   }
 
   function highlightFeaturedCardInGrid() {
@@ -92,9 +253,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderQuotesGrid(quotes) {
+    state.visibleQuotes = quotes;
     quotesGridEl.innerHTML = "";
     const total = quotes.length;
     resultsCountEl.textContent = `Showing ${total} quote${total === 1 ? "" : "s"}`;
+    exportCsvBtn.disabled = total === 0;
 
     if (total === 0) {
       emptyStateEl.classList.remove("hidden");
@@ -124,6 +287,9 @@ document.addEventListener("DOMContentLoaded", () => {
       authorEl.className = "quote-card-author";
       authorEl.textContent = quote.author;
 
+      const actionsEl = document.createElement("div");
+      actionsEl.className = "quote-card-actions";
+
       const tagBtn = document.createElement("button");
       tagBtn.type = "button";
       tagBtn.className = "quote-card-tag";
@@ -134,7 +300,19 @@ document.addEventListener("DOMContentLoaded", () => {
         applyCategory(quote.category);
       });
 
-      footerEl.append(authorEl, tagBtn);
+      const copyCardBtn = document.createElement("button");
+      copyCardBtn.type = "button";
+      copyCardBtn.className = "quote-card-copy";
+      copyCardBtn.textContent = "Copy";
+      copyCardBtn.title = "Copy to clipboard";
+      copyCardBtn.setAttribute("aria-label", `Copy quote by ${quote.author} to clipboard`);
+      copyCardBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        copyQuoteToClipboard(quote.text, quote.author, copyCardBtn, "Copy");
+      });
+
+      actionsEl.append(tagBtn, copyCardBtn);
+      footerEl.append(authorEl, actionsEl);
       card.append(textEl, footerEl);
 
       const selectCard = () => {
@@ -194,6 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
         randomScopeNoteEl.textContent = hasActiveFilters()
           ? `Random from ${matches.length} matching quote${matches.length === 1 ? "" : "s"}`
           : `From all ${matches.length} quotes`;
+        syncUrlWithState();
       }
     }
   }
@@ -213,28 +392,32 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchRandomQuote();
   }
 
+  prevBtn.addEventListener("click", showPreviousQuote);
+
   randomBtn.addEventListener("click", () => {
     fetchRandomQuote();
   });
 
-  copyBtn.addEventListener("click", async () => {
+  copyBtn.addEventListener("click", () => {
     const text = quoteTextEl.textContent.trim();
     const author = quoteAuthorEl.textContent.trim();
     if (!text || !state.currentQuoteId) {
       return;
     }
-    const formatted = `"${text}" — ${author}`;
+    copyQuoteToClipboard(text, author, copyBtn, "Copy Quote");
+  });
+
+  exportCsvBtn.addEventListener("click", () => {
+    exportQuotesToCsv(state.visibleQuotes);
+  });
+
+  themeToggle.addEventListener("change", () => {
+    const nextTheme = themeToggle.checked ? "dark" : "light";
+    applyTheme(nextTheme);
     try {
-      await navigator.clipboard.writeText(formatted);
-      copyBtn.textContent = "Copied!";
-      window.setTimeout(() => {
-        copyBtn.textContent = "Copy Quote";
-      }, 1600);
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
-      copyBtn.textContent = "Copy Failed";
-      window.setTimeout(() => {
-        copyBtn.textContent = "Copy Quote";
-      }, 1600);
+      // Ignore storage access errors in restricted browsing modes.
     }
   });
 
@@ -261,6 +444,9 @@ document.addEventListener("DOMContentLoaded", () => {
   resetBtn.addEventListener("click", resetFilters);
   emptyResetBtn.addEventListener("click", resetFilters);
 
+  initTheme();
+  initFiltersFromUrl();
+  syncHistoryButton();
   syncCategoryControls();
   refreshQuotesList({ updateFeaturedIfNeeded: false });
 });

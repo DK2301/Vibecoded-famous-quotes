@@ -4,12 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>100 Well-Known Quotes Explorer</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("quote-app-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
   <div class="page-shell">
     <header class="site-header">
-      <p class="eyebrow">Curated Collection &middot; {{ total_quotes }} Quotes</p>
+      <div class="header-top">
+        <p class="eyebrow">Curated Collection &middot; {{ total_quotes }} Quotes</p>
+        <label class="theme-switch" for="theme-toggle">
+          <input type="checkbox" id="theme-toggle" role="switch" aria-label="Toggle dark mode">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-thumb"></span>
+          </span>
+          <span class="theme-switch-label" id="theme-toggle-label">Dark mode</span>
+        </label>
+      </div>
       <h1>Well-Known Quotes</h1>
       <p class="subtitle">Discover a random quote or search by author and category.</p>
     </header>
@@ -39,6 +57,9 @@
         </p>
 
         <div class="featured-actions">
+          <button type="button" class="btn btn-secondary" id="prev-btn" disabled>
+            Previous Quote
+          </button>
           <button type="button" class="btn btn-primary" id="random-btn">
             New Random Quote
           </button>
@@ -93,7 +114,12 @@
       <section class="results-section" aria-label="Matching quotes">
         <div class="results-header">
           <h2>Browse Quotes</h2>
-          <p class="results-count" id="results-count">Loading quotes...</p>
+          <div class="results-meta">
+            <p class="results-count" id="results-count">Loading quotes...</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="export-csv-btn">
+              Export to CSV
+            </button>
+          </div>
         </div>
 
         <div class="quotes-grid" id="quotes-grid"></div>

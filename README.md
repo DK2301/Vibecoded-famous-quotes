@@ -5,10 +5,12 @@ A web application built with **Python (Flask)**, **plain HTML**, **vanilla CSS**
 ## Features
 
 - **100 Curated Quotes**: Stored in `data/quotes.json` across 10 categories (*Inspiration*, *Philosophy*, *Science & Technology*, *Literature*, *Wisdom*, *Leadership*, *Perseverance*, *Creativity*, *Humor*, and *Courage*).
-- **Random Quote Display**: Shows an initial random quote on load and fetches new random quotes via `GET /api/quotes/random` (using `exclude_id` to avoid immediate repeats when multiple quotes match).
-- **Author Search**: Debounced, case-insensitive substring search with HTML `<datalist>` author suggestions.
-- **Category Filtering**: Filter using the dropdown, quick-filter chips, or category tags on individual quote cards. Combines with author search.
-- **Interactive Results Grid & Clipboard Copy**: Click any matching quote card to feature it, and copy quotes formatted as `"<text>" — <author>`.
+- **Random Quote & History Navigation**: Shows an initial quote on load, fetches new random quotes via `GET /api/quotes/random` (using `exclude_id` to avoid immediate repeats), and includes a **Previous Quote** button backed by an in-memory history stack.
+- **Author Search & Category Filtering**: Debounced, case-insensitive substring author search with `<datalist>` suggestions, paired with category filtering (dropdown on desktop, horizontally scrollable chips on mobile, plus clickable tags on individual quote cards).
+- **URL State Persistence**: Syncs active `author`, `category`, and featured `quote` ID with the URL via `history.replaceState` and server-side query handling on `GET /` so reloads and shared links preserve state.
+- **Copy to Clipboard & CSV Export**: Copy formatted quotes (`"<text>" — <author>`) from either the featured quote or any quote card, and export matching quotes via **Export to CSV** (`quotes.csv` or `quotes-filtered.csv`).
+- **Dark / Light Mode Toggle**: Header switch that overrides `:root` CSS variables via `data-theme="dark"` and saves preference in `localStorage`.
+- **Mobile-Friendly Controls**: Single category control with horizontally scrollable chips below `720px` and a floating **Back to top** button when scrolling down the list.
 
 ## Project Structure
 
@@ -77,7 +79,7 @@ pytest -v
 
 | Method & Path | Description | Query Parameters |
 | --- | --- | --- |
-| `GET /` | Serves the HTML page with an initial random quote. | — |
+| `GET /` | Serves the HTML page with an initial or URL-selected quote. | `author`, `category`, `quote` |
 | `GET /api/quotes/random` | Returns a random matching quote and `matching_count` (`404` if none match). | `author`, `category`, `exclude_id` |
 | `GET /api/quotes` | Returns all matching quotes and `total`. | `author`, `category` |
 | `GET /api/categories` | Returns sorted categories with quote counts. | — |

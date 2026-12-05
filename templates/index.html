@@ -88,7 +88,7 @@
             </datalist>
           </div>
 
-          <div class="control-group">
+          <div class="control-group category-select-group">
             <label for="category-select">Filter by Category</label>
             <select id="category-select">
               <option value="all">All Categories ({{ total_quotes }})</option>
@@ -133,6 +133,16 @@
       </section>
     </main>
   </div>
+
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top-btn"
+    aria-label="Back to top"
+    hidden
+  >
+    &uarr; Back to top
+  </button>
 
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </body>

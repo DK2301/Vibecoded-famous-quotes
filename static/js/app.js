@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetBtn = document.getElementById("reset-btn");
   const emptyResetBtn = document.getElementById("empty-reset-btn");
   const exportCsvBtn = document.getElementById("export-csv-btn");
+  const backToTopBtn = document.getElementById("back-to-top-btn");
   const themeToggle = document.getElementById("theme-toggle");
   const themeToggleLabel = document.getElementById("theme-toggle-label");
 
@@ -248,7 +249,11 @@ document.addEventListener("DOMContentLoaded", () => {
     categorySelect.value = state.category;
     const chips = categoryChips.querySelectorAll(".chip");
     chips.forEach((chip) => {
-      chip.classList.toggle("active", chip.dataset.category === state.category);
+      const isActive = chip.dataset.category === state.category;
+      chip.classList.toggle("active", isActive);
+      if (isActive) {
+        chip.scrollIntoView({ inline: "nearest", block: "nearest" });
+      }
     });
   }
 
@@ -444,9 +449,23 @@ document.addEventListener("DOMContentLoaded", () => {
   resetBtn.addEventListener("click", resetFilters);
   emptyResetBtn.addEventListener("click", resetFilters);
 
+  function syncBackToTopButton() {
+    backToTopBtn.hidden = window.scrollY <= 360;
+  }
+
+  window.addEventListener("scroll", syncBackToTopButton, { passive: true });
+  backToTopBtn.addEventListener("click", () => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  });
+
   initTheme();
   initFiltersFromUrl();
   syncHistoryButton();
   syncCategoryControls();
+  syncBackToTopButton();
   refreshQuotesList({ updateFeaturedIfNeeded: false });
 });

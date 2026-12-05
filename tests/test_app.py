@@ -44,6 +44,7 @@ def test_home_page_renders(client):
     assert 'id="export-csv-btn"' in html
     assert 'id="prev-btn"' in html
     assert 'id="copy-btn"' in html
+    assert 'id="back-to-top-btn"' in html
 
 
 def test_home_page_respects_url_query_params(client):
